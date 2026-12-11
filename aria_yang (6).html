@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aria Yang 杨云飞 | AIGC 内容产品运营 & 海外短剧制片统筹</title>
+    <!-- 引入思源黑体 (Noto Sans SC)、思源宋体艺术衬线 (Noto Serif SC) 与 欧美画报斜体衬线 (Cormorant Garamond) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Noto+Sans+SC:wght@200;300;400;500&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function initTailwindConfig() {
+            const customConfig = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                            editorial: ['"Cormorant Garamond"', '"Noto Serif SC"', 'Georgia', 'serif'],
+                        },
+                        colors: {
+                            pearl: '#FAF8F4',
+                            ink: '#161C19',
+                            muted: '#5E6B64',
+                            wine: {
+                                DEFAULT: '#9E1B24',
+                                deep: '#731118',
+                                soft: '#C42B36',
+                                tint: 'rgba(158, 27, 36, 0.08)',
+                            },
+                            pine: {
+                                DEFAULT: '#1B4332',
+                                deep: '#102B20',
+                                soft: '#2D6A4F',
+                                tint: 'rgba(27, 67, 50, 0.08)',
+                            },
+                            gold: '#B58938'
+                        }
+                    }
+                }
+            };
+            if (typeof window.tailwind !== 'undefined') {
+                window.tailwind.config = customConfig;
+            } else {
+                window.addEventListener('load', function () {
+                    if (typeof window.tailwind !== 'undefined') {
+                        window.tailwind.config = customConfig;
+                    }
+                });
+            }
+        })();
+    </script>
+    <style>
+        :root {
+            --wine: #9E1B24;
+            --wine-deep: #731118;
+            --pine: #1B4332;
+            --pine-soft: #2D6A4F;
+            --gold: #B58938;
+            --pearl: #FAF8F4;
+            --ink: #161C19;
+        }
+
+        html, body {
+            background-color: var(--pearl);
+            color: var(--ink);
+            font-family: "Noto Sans SC", sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 欧美画廊艺术字体排印类 */
+        .art-display-title {
+            font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+        }
+        /* “杨云飞”常规现代细黑体排印 */
+        .art-cn-signature {
+            font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 200;
+            letter-spacing: 0.16em;
+        }
+        .art-section-heading {
+            font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+        }
+
+        /* 桌面端启用圣诞红绿极简毛玻璃定制鼠标 */
+        @media (hover: hover) and (pointer: fine) {
+            body.custom-cursor-ready,
+            body.custom-cursor-ready * {
+                cursor: none !important;
+            }
+        }
+
+        /* 圣诞冬夜弥散光晕与微雪背景 */
+        .ambient-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-texture-layer {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://picui.ogmua.cn/s1/2026/12/11/6b1b9279a7675.webp');
+            background-repeat: repeat;
+            background-size: 520px auto;
+            background-position: center top;
+            opacity: 0.14;
+            mix-blend-mode: multiply;
+            filter: contrast(1.04) saturate(0.88);
+        }
+        .ambient-orb-1 {
+            position: absolute;
+            top: -12%;
+            right: -6%;
+            width: 52vw;
+            height: 52vw;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(158, 27, 36, 0.08) 0%, rgba(158, 27, 36, 0) 70%);
+            filter: blur(45px);
+        }
+        .ambient-orb-2 {
+            position: absolute;
+            bottom: 4%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(27, 67, 50, 0.09) 0%, rgba(27, 67, 50, 0) 70%);
+            filter: blur(55px);
+        }
+        .ambient-orb-3 {
+            position: absolute;
+            top: 38%;
+            left: 52%;
+            width: 36vw;
+            height: 36vw;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(181, 137, 56, 0.06) 0%, rgba(181, 137, 56, 0) 70%);
+            filter: blur(50px);
+        }
+
+        /* 极简冬雪飘落粒子 */
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -16px;
+            color: rgba(27, 67, 50, 0.22);
+            user-select: none;
+            animation: snowfall linear infinite;
+        }
+        .snowflake.is-red {
+            color: rgba(158, 27, 36, 0.2);
+        }
+        @keyframes snowfall {
+            0% {
+                transform: translate3d(0, -10px, 0) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.75; }
+            100% {
+                transform: translate3d(28px, 102vh, 0) rotate(220deg);
+                opacity: 0;
+            }
+        }
+
+        /* 极简毛玻璃面板系统 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 12px 36px -12px rgba(27, 67, 50, 0.07),
+                0 0 0 1px rgba(27, 67, 50, 0.05),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(16px) saturate(135%);
+            -webkit-backdrop-filter: blur(16px) saturate(135%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 8px 26px -10px rgba(27, 67, 50, 0.05);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease,
+                        background-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.86);
+            border-color: rgba(27, 67, 50, 0.28);
+            box-shadow: 0 16px 36px -12px rgba(158, 27, 36, 0.1);
+        }
+
+        /* 美式复古 Kodachrome 35mm 圣诞幻灯框（照片默认清晰呈现，悬停呼吸微放大 + 雪花烟花指针） */
+        .kodachrome-frame {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(242, 246, 243, 0.78));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 22px 48px -16px rgba(27, 67, 50, 0.14),
+                0 0 0 1px rgba(27, 67, 50, 0.16),
+                inset 0 1px 1px rgba(255, 255, 255, 1);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.6s ease,
+                        border-color 0.6s ease;
+        }
+        .kodachrome-frame:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 28px 56px -16px rgba(158, 27, 36, 0.18),
+                0 0 0 1px rgba(158, 27, 36, 0.32);
+        }
+        .hero-portrait-img {
+            filter: saturate(1.12) contrast(1.04) brightness(1.02);
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .kodachrome-frame:hover .hero-portrait-img {
+            transform: scale(1.035);
+        }
+        .film-sprockets {
+            height: 8px;
+            background-image: radial-gradient(circle, rgba(27, 67, 50, 0.26) 2px, transparent 2.5px);
+            background-size: 16px 8px;
+            background-position: center;
+        }
+
+        /* 首屏悬停下拉目录：正下方居中卷轴式向下展开 */
+        .hero-dropdown-panel {
+            width: 100%;
+            max-width: 34rem;
+            margin: 0 auto;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-6px);
+            transition:
+                max-height 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.36s ease,
+                transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                margin-top 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        #heroTriggerZone:hover .hero-dropdown-panel,
+        #heroTriggerZone.is-open .hero-dropdown-panel {
+            max-height: 340px;
+            margin-top: 1.25rem;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .hero-menu-item {
+            opacity: 0;
+            transform: translateY(-8px);
+            transition:
+                opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease;
+        }
+        #heroTriggerZone:hover .hero-menu-item,
+        #heroTriggerZone.is-open .hero-menu-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #heroTriggerZone:hover .hero-menu-item:nth-child(1),
+        #heroTriggerZone.is-open .hero-menu-item:nth-child(1) { transition-delay: 0.05s; }
+        #heroTriggerZone:hover .hero-menu-item:nth-child(2),
+        #heroTriggerZone.is-open .hero-menu-item:nth-child(2) { transition-delay: 0.11s; }
+        #heroTriggerZone:hover .hero-menu-item:nth-child(3),
+        #heroTriggerZone.is-open .hero-menu-item:nth-child(3) { transition-delay: 0.17s; }
+        #heroTriggerZone:hover .hero-menu-item:nth-child(4),
+        #heroTriggerZone.is-open .hero-menu-item:nth-child(4) { transition-delay: 0.23s; }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .orbit-slow {
+            animation: spinSlow 28s linear infinite;
+        }
+
+        /* AI Drama 双行五联竖向长方形画廊：悬停哪个板块哪个板块放大 */
+        .drama-strip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+        @media (min-width: 768px) {
+            .drama-strip-grid {
+                display: flex;
+                align-items: stretch;
+                gap: 0.85rem;
+                height: 360px;
+                min-height: 360px;
+            }
+        }
+        .drama-vertical-card {
+            position: relative;
+            aspect-ratio: 9 / 14;
+            min-height: 230px;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: linear-gradient(155deg, #1F352B 0%, #3E1820 52%, #161C19 100%);
+            box-shadow: 0 10px 26px -10px rgba(24, 22, 23, 0.14);
+            transition:
+                flex 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.4s ease,
+                border-color 0.35s ease,
+                box-shadow 0.45s ease;
+        }
+        @media (min-width: 768px) {
+            .drama-vertical-card {
+                aspect-ratio: auto;
+                min-height: 360px;
+                flex: 1 1 0%;
+            }
+            .drama-strip-grid:hover .drama-vertical-card {
+                opacity: 0.64;
+                transform: scale(0.985);
+            }
+            .drama-strip-grid .drama-vertical-card:hover,
+            .drama-strip-grid .drama-vertical-card.is-active {
+                flex: 1.68 1 0%;
+                opacity: 1;
+                transform: translateY(-6px) scale(1.02);
+                border-color: rgba(158, 27, 36, 0.65);
+                box-shadow: 0 22px 42px -12px rgba(27, 67, 50, 0.26);
+                z-index: 10;
+            }
+        }
+        .drama-vertical-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .drama-vertical-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Project 剧照卡片 */
+        .project-editorial-card {
+            background: rgba(255, 255, 255, 0.64);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.42s ease,
+                        border-color 0.35s ease;
+        }
+        .project-editorial-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(122, 28, 46, 0.32);
+            box-shadow: 0 22px 44px -14px rgba(122, 28, 46, 0.12);
+        }
+        .project-editorial-card:hover .project-cover-img {
+            transform: scale(1.04);
+        }
+
+        /* 滚动渐入 */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lang-fade {
+            transition: opacity 0.22s ease;
+        }
+        .lang-fade.is-switching {
+            opacity: 0.35;
+        }
+        .countup-num {
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 酒红 × 圣诞松绿双层毛玻璃定制鼠标 */
+        #wine-cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #9E1B24;
+            box-shadow: 0 0 10px rgba(158, 27, 36, 0.55);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.25s ease, background-color 0.25s ease;
+        }
+        #wine-cursor-halo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: rgba(158, 27, 36, 0.08);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(158, 27, 36, 0.32);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.28s ease,
+                        border-color 0.28s ease,
+                        opacity 0.25s ease;
+        }
+        body.cursor-hovering #wine-cursor-halo {
+            width: 54px;
+            height: 54px;
+            background: rgba(27, 67, 50, 0.12);
+            border-color: rgba(27, 67, 50, 0.45);
+        }
+        body.cursor-hovering #wine-cursor-dot {
+            background: #1B4332;
+        }
+        body.cursor-pressing #wine-cursor-halo {
+            width: 28px;
+            height: 28px;
+            background: rgba(158, 27, 36, 0.22);
+        }
+
+        /* 鼠标放置在首屏照片上时切换为专属雪花烟花指针 */
+        #custom-photo-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 44px;
+            height: 44px;
+            pointer-events: none;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translate3d(-120px, -120px, 0) scale(0.65) rotate(0deg);
+            opacity: 0;
+            transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: drop-shadow(0 4px 12px rgba(158, 27, 36, 0.25)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+        }
+        @keyframes cursorSnowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        #custom-photo-cursor svg {
+            width: 100%;
+            height: 100%;
+            animation: cursorSnowSpin 9s linear infinite;
+        }
+        body.cursor-photo-mode #wine-cursor-dot,
+        body.cursor-photo-mode #wine-cursor-halo {
+            opacity: 0 !important;
+        }
+        body.cursor-photo-mode #custom-photo-cursor {
+            opacity: 1;
+            transform: translate3d(var(--photo-cx, -120px), var(--photo-cy, -120px), 0) scale(1);
+        }
+        body.cursor-photo-mode.cursor-pressing #custom-photo-cursor {
+            transform: translate3d(var(--photo-cx, -120px), var(--photo-cy, -120px), 0) scale(1.22);
+        }
+
+        /* 鼠标雪花烟花绽放粒子层 */
+        #snowflake-firework-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .snow-spark-particle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+            will-change: transform, opacity;
+            animation: snowFireworkBurst var(--dur, 900ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes snowFireworkBurst {
+            0% {
+                opacity: 0;
+                transform: translate3d(var(--sx), var(--sy), 0) scale(0.25) rotate(0deg);
+            }
+            18% { opacity: 1; }
+            75% { opacity: 0.85; }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--ex), var(--ey), 0) scale(var(--end-scale, 1.05)) rotate(var(--rot, 180deg));
+            }
+        }
+
+        .editorial-rail-dot {
+            width: 8px;
+            height: 1.5px;
+            background: rgba(27, 67, 50, 0.28);
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+        .editorial-rail-item.is-active .editorial-rail-dot {
+            width: 18px;
+            background: #9E1B24;
+        }
+        .editorial-rail-item.is-active .editorial-rail-label {
+            color: #1B4332;
+            font-weight: 500;
+            opacity: 1;
+        }
+
+        /* 圣诞礼物元素呼吸悬浮、环绕星芒与鼠标3D微倾拆箱动效 */
+        @keyframes giftElementFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            35% { transform: translateY(-9px) rotate(1.6deg); }
+            70% { transform: translateY(-4px) rotate(-1.4deg); }
+        }
+        @keyframes giftSparkleTwinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(45deg); }
+        }
+        @keyframes giftUnwrapBounce {
+            0% { transform: scale(1) rotate(0deg); }
+            30% { transform: scale(1.12) rotate(-4deg) translateY(-12px); }
+            60% { transform: scale(0.97) rotate(3deg) translateY(-4px); }
+            100% { transform: scale(1.06) rotate(0deg) translateY(-6px); }
+        }
+        .gift-cutout-stage {
+            position: relative;
+            perspective: 800px;
+            animation: giftElementFloat 4.2s ease-in-out infinite;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gift-cutout-stage:hover {
+            animation-play-state: paused;
+        }
+        .gift-tilt-inner {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.22s ease-out;
+        }
+        .gift-cutout-img {
+            mix-blend-mode: multiply;
+            filter: contrast(1.08) saturate(1.15) drop-shadow(0 18px 28px rgba(158, 27, 36, 0.18));
+            -webkit-mask-image: radial-gradient(ellipse 82% 84% at 50% 50%, #000 68%, transparent 99%);
+            mask-image: radial-gradient(ellipse 82% 84% at 50% 50%, #000 68%, transparent 99%);
+            transition: filter 0.5s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gift-cutout-stage.is-unwrapped .gift-cutout-img {
+            animation: giftUnwrapBounce 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            filter: contrast(1.12) saturate(1.26) drop-shadow(0 24px 36px rgba(27, 67, 50, 0.26));
+        }
+        .gift-orbit-spark {
+            position: absolute;
+            pointer-events: none;
+            animation: giftSparkleTwinkle var(--twinkle-dur, 2.8s) ease-in-out infinite;
+            animation-delay: var(--twinkle-delay, 0s);
+        }
+        .gift-surprise-card {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(10px) scale(0.97);
+            transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.45s ease,
+                        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        margin-top 0.45s ease;
+        }
+        .gift-surprise-card.is-open {
+            max-height: 280px;
+            margin-top: 1.5rem;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="selection:bg-wine/15 selection:text-wine">
+    <!-- 圣诞弥散光晕底层与定制纹理肌理 -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="bg-texture-layer"></div>
+        <div class="ambient-orb-1"></div>
+        <div class="ambient-orb-2"></div>
+        <div class="ambient-orb-3"></div>
+    </div>
+
+    <!-- 极简冬日飘雪粒子层 -->
+    <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
+    <!-- 酒红色毛玻璃自定义鼠标 -->
+    <div id="wine-cursor-halo" aria-hidden="true"></div>
+    <div id="wine-cursor-dot" aria-hidden="true"></div>
+    <!-- 首屏照片专属雪花烟花指针 -->
+    <div id="custom-photo-cursor" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="snowCursorGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#9E1B24"/>
+                    <stop offset="52%" stop-color="#B58938"/>
+                    <stop offset="100%" stop-color="#1B4332"/>
+                </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="3.2" fill="#FFFFFF" stroke="url(#snowCursorGrad)" stroke-width="1.8"/>
+            <g stroke="url(#snowCursorGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 6V58M26 12L32 18L38 12M26 52L32 46L38 52"/>
+                <path d="M9.48 19L54.52 45M11.67 27.19L19.86 25L17.67 16.81M46.33 47.19L44.14 39L52.33 36.81"/>
+                <path d="M54.52 19L9.48 45M46.33 16.81L44.14 25L52.33 27.19M11.67 36.81L19.86 39L17.67 47.19"/>
+            </g>
+            <circle cx="32" cy="6" r="1.8" fill="#9E1B24"/>
+            <circle cx="32" cy="58" r="1.8" fill="#1B4332"/>
+            <circle cx="9.5" cy="19" r="1.8" fill="#B58938"/>
+            <circle cx="54.5" cy="45" r="1.8" fill="#9E1B24"/>
+            <circle cx="54.5" cy="19" r="1.8" fill="#1B4332"/>
+            <circle cx="9.5" cy="45" r="1.8" fill="#B58938"/>
+        </svg>
+    </div>
+    <!-- 鼠标雪花烟花绽放粒子容器 -->
+    <div id="snowflake-firework-layer" aria-hidden="true"></div>
+
+    <!-- 顶部悬浮导航与中英双语切换器 -->
+    <header class="fixed top-0 inset-x-0 z-40 pointer-events-none">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-4 sm:pt-5 flex items-center justify-between">
+            <a href="#hero" data-cursor-hover class="pointer-events-auto glass-panel rounded-full px-4 py-2 flex items-center gap-2.5 text-xs tracking-[0.2em] text-ink hover:border-pine/40 transition">
+                <span class="flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-wine"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-pine"></span>
+                </span>
+                <span class="font-normal">ARIA YANG</span>
+                <span class="hidden sm:inline text-pine/80 font-light">/ HOLIDAY EDITION</span>
+            </a>
+
+            <div class="pointer-events-auto glass-panel rounded-full p-1 flex items-center relative" role="group" aria-label="Language Switcher">
+                <div id="langActivePill" class="absolute top-1 bottom-1 left-1 w-[52px] rounded-full bg-wine/12 border border-wine/35 backdrop-blur-md transition-transform duration-300 ease-out"></div>
+                <button type="button" id="btnLangZh" onclick="setLanguage('zh')" data-cursor-hover
+                        class="relative z-10 w-[52px] py-1 text-[11px] tracking-widest font-normal text-wine transition-colors">
+                    中文
+                </button>
+                <button type="button" id="btnLangEn" onclick="setLanguage('en')" data-cursor-hover
+                        class="relative z-10 w-[52px] py-1 text-[11px] tracking-widest font-normal text-muted transition-colors">
+                    EN
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 桌面端左侧留白边缘极简章节刻度导览 -->
+    <aside class="hidden xl:flex fixed left-7 top-1/2 -translate-y-1/2 z-30 flex-col gap-4" aria-label="Section Progress">
+        <a href="#hero" data-rail="hero" data-cursor-hover class="editorial-rail-item is-active flex items-center gap-2.5 group">
+            <span class="editorial-rail-dot"></span>
+            <span class="editorial-rail-label text-[9.5px] font-mono tracking-[0.2em] text-muted opacity-60 group-hover:opacity-100 transition">00 INDEX</span>
+        </a>
+        <a href="#about" data-rail="about" data-cursor-hover class="editorial-rail-item flex items-center gap-2.5 group">
+            <span class="editorial-rail-dot"></span>
+            <span class="editorial-rail-label text-[9.5px] font-mono tracking-[0.2em] text-muted opacity-60 group-hover:opacity-100 transition">01 ABOUT</span>
+        </a>
+        <a href="#experience" data-rail="experience" data-cursor-hover class="editorial-rail-item flex items-center gap-2.5 group">
+            <span class="editorial-rail-dot"></span>
+            <span class="editorial-rail-label text-[9.5px] font-mono tracking-[0.2em] text-muted opacity-60 group-hover:opacity-100 transition">02 WORK</span>
+        </a>
+        <a href="#project" data-rail="project" data-cursor-hover class="editorial-rail-item flex items-center gap-2.5 group">
+            <span class="editorial-rail-dot"></span>
+            <span class="editorial-rail-label text-[9.5px] font-mono tracking-[0.2em] text-muted opacity-60 group-hover:opacity-100 transition">03 WORKS</span>
+        </a>
+        <a href="#contact" data-rail="contact" data-cursor-hover class="editorial-rail-item flex items-center gap-2.5 group">
+            <span class="editorial-rail-dot"></span>
+            <span class="editorial-rail-label text-[9.5px] font-mono tracking-[0.2em] text-muted opacity-60 group-hover:opacity-100 transition">04 CONTACT</span>
+        </a>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main id="translatableRoot" class="relative z-10 lang-fade">
+
+        <!-- ==============================================================
+             00. HERO 首屏：正中央 35mm 清晰人像框 + 悬停向下卷轴展开目录
+             ============================================================== -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 pt-24 pb-16">
+            <div class="w-full max-w-4xl mx-auto flex flex-col items-center text-center">
+
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full glass-card text-[10px] font-mono tracking-[0.24em] text-pine uppercase mb-7 border-pine/20">
+                    <span class="text-wine">❄</span>
+                    <span id="heroEyebrow">AIGC CONTENT STRATEGY &amp; OVERSEAS SHORT DRAMA</span>
+                    <span class="text-wine">❄</span>
+                </div>
+
+                <!-- 第一页正中央：35mm Kodachrome 极简毛玻璃幻灯框（默认清晰展示 + 鼠标雪花烟花绽放指针） -->
+                <div id="heroPhotoFrame" class="kodachrome-frame rounded-[1.75rem] p-3 sm:p-3.5 w-[236px] sm:w-[272px] mb-8 select-none group">
+                    <div class="flex items-center justify-between text-[8.5px] font-mono tracking-[0.2em] text-pine/85 px-1.5 pb-2">
+                        <span>KODACHROME · XMAS 35MM</span>
+                        <span class="text-wine font-medium">❄ SNOW BURST</span>
+                    </div>
+                    <div class="relative aspect-[3/4] w-full rounded-[1.15rem] overflow-hidden bg-stone-200/70">
+                        <img
+                            src="https://picui.ogmua.cn/s1/2026/12/10/6b1aa3eac5ad0.webp"
+                            alt="Aria Yang 杨云飞"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x800/EFECE6/7A1C2E?text=ARIA+YANG';"
+                            class="hero-portrait-img w-full h-full object-cover object-[center_18%]"
+                        >
+                    </div>
+                    <div class="film-sprockets mt-2.5 opacity-80"></div>
+                </div>
+
+                <!-- 首页文字悬停触发区：鼠标滑到文字上正下方卷轴式展开目录 -->
+                <div id="heroTriggerZone" class="w-full flex flex-col items-center">
+                    <div id="heroTitleBtn" data-cursor-hover class="group px-6 py-2 rounded-2xl transition-colors select-none">
+                        <h1 class="art-display-title text-4xl sm:text-6xl lg:text-[4.25rem] text-ink leading-tight">
+                            <span class="italic font-normal text-wine">Hi, I'm Aria!</span>
+                            <span class="art-cn-signature block sm:inline sm:ml-5 text-3xl sm:text-4xl lg:text-[2.85rem] text-pine/95 mt-1.5 sm:mt-0">杨云飞</span>
+                        </h1>
+                        <p id="heroRoleLine" class="mt-3 text-xs sm:text-sm font-light tracking-[0.16em] text-muted">
+                            AIGC 内容产品运营 / AI 短剧与视频制片统筹 / 海外内容增长策略
+                        </p>
+                        <div class="mt-3.5 inline-flex items-center gap-2 text-[10px] font-mono tracking-[0.24em] text-wine/85 group-hover:text-wine transition">
+                            <span id="heroHoverHint">HOVER TITLE TO EXPAND DIRECTORY</span>
+                            <span class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                        </div>
+                    </div>
+
+                    <!-- 正下方居中向下滚动展开的毛玻璃目录 -->
+                    <div class="hero-dropdown-panel">
+                        <div class="glass-panel bg-white/88 rounded-3xl p-4 sm:p-5 shadow-xl border border-pine/15">
+                            <div id="heroIndexLabel" class="text-center text-[9.5px] font-mono tracking-[0.24em] text-pine uppercase pb-3 mb-3 border-b border-pine/12">
+                                INDEX DIRECTORY · 悬停下拉目录 ↓
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <a href="#about" onclick="closeHeroMenuOnNavigate()" data-cursor-hover
+                                   class="hero-menu-item glass-card rounded-2xl px-4 py-3 flex items-center justify-between text-left hover:border-wine/45 group">
+                                    <div>
+                                        <div class="art-section-heading text-lg sm:text-xl text-ink group-hover:text-wine transition">About Me</div>
+                                        <div id="menuSubAbout" class="text-[10.5px] text-muted font-light mt-0.5">个人定位 · 战绩与工具栈</div>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-pine group-hover:text-wine group-hover:translate-x-0.5 transition">01 ↗</span>
+                                </a>
+
+                                <a href="#experience" onclick="closeHeroMenuOnNavigate()" data-cursor-hover
+                                   class="hero-menu-item glass-card rounded-2xl px-4 py-3 flex items-center justify-between text-left hover:border-wine/45 group">
+                                    <div>
+                                        <div class="art-section-heading text-lg sm:text-xl text-ink group-hover:text-wine transition">Experience</div>
+                                        <div id="menuSubExp" class="text-[10.5px] text-muted font-light mt-0.5">字节跳动 · 百度 &amp; AI Drama</div>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-pine group-hover:text-wine group-hover:translate-x-0.5 transition">02 ↗</span>
+                                </a>
+
+                                <a href="#project" onclick="closeHeroMenuOnNavigate()" data-cursor-hover
+                                   class="hero-menu-item glass-card rounded-2xl px-4 py-3 flex items-center justify-between text-left hover:border-wine/45 group">
+                                    <div>
+                                        <div class="art-section-heading text-lg sm:text-xl text-ink group-hover:text-wine transition">Project</div>
+                                        <div id="menuSubProj" class="text-[10.5px] text-muted font-light mt-0.5">AI 制片系统与获奖影视代表作</div>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-pine group-hover:text-wine group-hover:translate-x-0.5 transition">03 ↗</span>
+                                </a>
+
+                                <a href="#contact" onclick="closeHeroMenuOnNavigate()" data-cursor-hover
+                                   class="hero-menu-item glass-card rounded-2xl px-4 py-3 flex items-center justify-between text-left hover:border-wine/45 group">
+                                    <div>
+                                        <div class="art-section-heading text-lg sm:text-xl text-ink group-hover:text-wine transition">Contact Me</div>
+                                        <div id="menuSubContact" class="text-[10.5px] text-muted font-light mt-0.5">作品集二维码与一键复制联络</div>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-pine group-hover:text-wine group-hover:translate-x-0.5 transition">04 ↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             01. ABOUT ME 板块：左侧档案图标展台 + 右侧综述/KPI横幅/技能栈
+             ============================================================== -->
+        <section id="about" class="reveal-section max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 border-t border-pine/12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+                <div class="lg:col-span-4 space-y-6">
+                    <div>
+                        <div class="text-[10px] font-mono tracking-[0.26em] text-pine uppercase">01 / PROFILE &amp; CAPABILITIES</div>
+                        <h2 id="aboutHeading" class="art-section-heading mt-1.5 text-4xl sm:text-5xl text-ink">About Me</h2>
+                    </div>
+
+                    <div class="glass-panel rounded-[1.75rem] p-5 sm:p-6 relative overflow-hidden" data-cursor-hover>
+                        <div class="flex items-center justify-between text-[9px] font-mono tracking-[0.22em] text-pine mb-4">
+                            <span>SPECIMEN · 01A</span>
+                            <span class="text-wine">HOLIDAY EDITION</span>
+                        </div>
+
+                        <div class="relative aspect-square max-w-[230px] mx-auto flex items-center justify-center my-2">
+                            <span class="absolute top-1 left-1 w-3 h-3 border-t border-l border-pine/45"></span>
+                            <span class="absolute top-1 right-1 w-3 h-3 border-t border-r border-wine/45"></span>
+                            <span class="absolute bottom-1 left-1 w-3 h-3 border-b border-l border-wine/45"></span>
+                            <span class="absolute bottom-1 right-1 w-3 h-3 border-b border-r border-pine/45"></span>
+
+                            <div class="orbit-slow absolute inset-4 rounded-full border border-dashed border-pine/30 pointer-events-none"></div>
+
+                            <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-2xl overflow-hidden bg-white/85 p-3 shadow-sm border border-white flex items-center justify-center">
+                                <img
+                                    src="https://picui.ogmua.cn/s1/2026/12/10/6b1aa4c2d991f.webp"
+                                    alt="Aria Yang Creative Emblem"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/320x320/FAF8F5/1B4332?text=ARIA';"
+                                    class="w-full h-full object-contain"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3.5 border-t border-pine/10 flex items-center justify-between">
+                            <div>
+                                <div id="specimenTitle" class="text-xs font-normal tracking-wider text-ink">导演审美 × AI 工业化</div>
+                                <div id="specimenSub" class="text-[10px] font-mono text-pine mt-0.5">DIRECTING + AIGC PIPELINE</div>
+                            </div>
+                            <div class="flex items-center gap-1.5" aria-hidden="true">
+                                <span class="w-2.5 h-2.5 rounded-full bg-wine"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-pine"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                            </div>
+                        </div>
+                        <div class="film-sprockets mt-3.5 opacity-65"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-8">
+                    <div class="glass-panel rounded-[1.75rem] p-6 sm:p-8" data-countup-card>
+                        <p id="aboutNarrative" class="text-sm sm:text-[15.5px] font-light leading-[1.95] text-ink/90">
+                            本硕 8 年影视编导科班出身（北师大硕士 &amp; 浙传本科），兼具独立实拍导演视觉审美与全球化内容商业增长思维。深耕 TikTok 海外短剧与 AIGC 规模化视频管线，曾主导 1,000+ 部 AI 短剧生态供给与周均 5 部北美精品英文剧本国际化改编，搭建 AI“剧本公司”Agent 工作室平台并带领 7 人团队实现从选题立项、多模态生成到数据投放的完整闭环。
+                        </p>
+
+                        <div id="kpiStripContainer" class="mt-7 pt-7 border-t border-ink/10 grid grid-cols-2 sm:grid-cols-4 gap-5">
+                            <!-- 由 JS 渲染双语 KPI -->
+                        </div>
+                    </div>
+
+                    <div id="quickFactsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- 由 JS 渲染双语档案速览 -->
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <span id="skillsLabel" class="text-[10.5px] font-mono tracking-[0.22em] text-muted uppercase">CORE TOOLSTACK &amp; CREDENTIALS</span>
+                            <span class="text-[10px] font-mono text-pine">04 PILLARS</span>
+                        </div>
+                        <div id="skillStacksContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <!-- 由 JS 渲染双语技能栈 -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             02. EXPERIENCE 板块：字节跳动/百度/IDP/浙报完整履历 + AI Drama 双行十部竖版画廊
+             ============================================================== -->
+        <section id="experience" class="reveal-section max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 border-t border-pine/12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="text-[10px] font-mono tracking-[0.26em] text-pine uppercase">02 / PROFESSIONAL EXPERIENCE</div>
+                    <h2 id="expHeading" class="art-section-heading mt-1.5 text-4xl sm:text-5xl text-ink">Experience</h2>
+                </div>
+                <p id="expSubheading" class="text-xs sm:text-sm font-light text-muted">
+                    TikTok 海外短剧制片统筹 · 北美本土化改编 · AIGC 工作流搭建
+                </p>
+            </div>
+
+            <!-- 字节跳动（主卡片）+ 百度/IDP/浙报 履历矩阵容器 -->
+            <div id="experienceContainer" class="space-y-6">
+                <!-- 由 JS 渲染全部履历卡片 -->
+            </div>
+
+            <!-- AI Drama 艺术标题 + 双行十部竖向长方形悬停放大画廊 -->
+            <div class="mt-14 pt-10 border-t border-pine/12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                    <div>
+                        <div id="dramaEyebrow" class="text-[10px] font-mono tracking-[0.24em] text-pine uppercase">
+                            CURATED REEL ✦ 10 VERTICAL FRAMES · HOVER TO ENLARGE
+                        </div>
+                        <h3 class="mt-1 font-editorial italic text-4xl sm:text-5xl font-normal tracking-wide text-pine">
+                            AI <span class="text-wine">Drama</span>
+                        </h3>
+                    </div>
+                    <p id="dramaHelperText" class="text-xs font-light text-muted">
+                        鼠标悬停放大预览剧集海报 · 点击直达正片或网盘剧集（自动复制提取码）
+                    </p>
+                </div>
+
+                <!-- 第一行（01/10 - 05/10） -->
+                <div id="aiDramaGallery" class="drama-strip-grid">
+                    <!-- 由 JS 渲染第 1 行 5 部竖向短剧 -->
+                </div>
+
+                <!-- 第二行（06/10 - 10/10） -->
+                <div id="aiDramaGalleryRow2" class="drama-strip-grid mt-4">
+                    <!-- 由 JS 渲染第 2 行 5 部竖向短剧 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             03. PROJECT 板块：4 大代表作剧照画廊 + 弹窗档案
+             ============================================================== -->
+        <section id="project" class="reveal-section max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 border-t border-pine/12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="text-[10px] font-mono tracking-[0.26em] text-pine uppercase">03 / SELECTED ARCHIVES</div>
+                    <h2 id="projHeading" class="art-section-heading mt-1.5 text-4xl sm:text-5xl text-ink">Project</h2>
+                </div>
+                <div id="projectFilterBar" class="flex flex-wrap items-center gap-2">
+                    <!-- 由 JS 渲染筛选按钮 -->
+                </div>
+            </div>
+
+            <div id="projectQuickIndexBar" class="glass-panel rounded-2xl p-4 sm:p-5 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- 由 JS 渲染 01 - 04 快速索引 -->
+            </div>
+
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- 由 JS 渲染 4 个代表作卡片 -->
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             04. CONTACT ME 板块：左侧二维码毛玻璃展台 + 右侧三张 copy 联系卡
+             ============================================================== -->
+        <section id="contact" class="reveal-section max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 border-t border-pine/12">
+            <div class="mb-10">
+                <div class="text-[10px] font-mono tracking-[0.26em] text-pine uppercase">04 / PORTFOLIO &amp; INQUIRIES</div>
+                <h2 id="contactHeading" class="art-section-heading mt-1.5 text-4xl sm:text-5xl text-ink">Contact Me</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+                <div class="lg:col-span-5 glass-panel rounded-[1.75rem] p-6 sm:p-7 flex flex-col sm:flex-row lg:flex-col items-center justify-between gap-6">
+                    <div class="w-full flex items-center justify-between text-[9.5px] font-mono tracking-[0.22em] text-pine">
+                        <span>PORTFOLIO ACCESS</span>
+                        <span class="text-wine">❄ SCAN OR COPY</span>
+                    </div>
+
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl bg-white p-3 shadow-sm border border-pine/15 flex items-center justify-center shrink-0" data-cursor-hover>
+                        <img
+                            src="https://picui.ogmua.cn/s1/2026/12/10/6b1ab3858c028.webp"
+                            alt="Aria Yang Portfolio QR Code"
+                            onerror="this.onerror=null;this.src='https://placehold.co/320x320/FFFFFF/1B4332?text=QR+8888';"
+                            class="w-full h-full object-contain rounded-lg"
+                        >
+                    </div>
+
+                    <div class="w-full text-center sm:text-left lg:text-center space-y-3">
+                        <p id="qrCaption" class="text-xs font-light text-muted leading-relaxed">
+                            微信 / 手机扫码直达完整视频作品集与剧集样片库
+                        </p>
+                        <button type="button" onclick="copyTextWithToast('8888')" data-cursor-hover
+                                class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card text-[11px] font-mono tracking-[0.18em] text-pine hover:bg-pine hover:text-white transition">
+                            <span>CODE: 8888</span>
+                            <span class="opacity-40">|</span>
+                            <span class="uppercase text-wine group-hover:text-white">copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="contactCardsContainer" class="lg:col-span-7 flex flex-col justify-between gap-4">
+                    <!-- 由 JS 渲染电话、邮箱、意向城市卡片 -->
+                </div>
+            </div>
+
+            <!-- 页面压轴彩蛋交互：动态圣诞礼盒元素（呼吸悬浮 + 环绕星芒 + 鼠标3D微倾 + 点击拆礼） -->
+            <div class="mt-16 sm:mt-20 pt-12 border-t border-pine/10 flex flex-col items-center text-center">
+                <div class="text-[10px] font-mono tracking-[0.26em] text-wine uppercase mb-2">
+                    ✦ HOLIDAY SURPRISE · CLICK THE GIFT BOX
+                </div>
+                <p id="giftPromptSub" class="text-xs font-light text-muted mb-5">
+                    轻触或点击下方圣诞礼盒，拆开节日专属寄语与作品集快捷通道
+                </p>
+
+                <div id="giftCutoutStage" onclick="toggleChristmasGift()" data-cursor-hover
+                     class="gift-cutout-stage cursor-pointer select-none w-[240px] sm:w-[290px] mx-auto relative flex flex-col items-center">
+                    <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-wine/14 via-gold/12 to-pine/14 blur-2xl pointer-events-none"></div>
+
+                    <!-- 礼盒元素周围闪烁的星芒粒子 -->
+                    <span class="gift-orbit-spark text-wine text-sm" style="top: 8%; left: 10%; --twinkle-dur: 2.4s; --twinkle-delay: 0s;">✦</span>
+                    <span class="gift-orbit-spark text-gold text-xs" style="top: 14%; right: 12%; --twinkle-dur: 3.1s; --twinkle-delay: 0.7s;">❄</span>
+                    <span class="gift-orbit-spark text-pine text-sm" style="bottom: 24%; left: 6%; --twinkle-dur: 2.7s; --twinkle-delay: 1.2s;">✧</span>
+                    <span class="gift-orbit-spark text-wine text-xs" style="bottom: 28%; right: 8%; --twinkle-dur: 2.9s; --twinkle-delay: 0.4s;">✦</span>
+
+                    <div id="giftTiltInner" class="gift-tilt-inner w-full flex flex-col items-center">
+                        <img
+                            src="https://picui.ogmua.cn/s1/2026/12/11/6b1b9d82471fe.webp"
+                            alt="Holiday Gift Box"
+                            onerror="this.onerror=null;this.src='https://placehold.co/480x420/FAF8F4/9E1B24?text=XMAS+GIFT';"
+                            class="gift-cutout-img relative z-10 w-full h-auto object-contain"
+                        >
+                    </div>
+
+                    <span id="giftActionBadge" class="relative z-20 -mt-2 px-4 py-1.5 rounded-full glass-panel border border-wine/30 text-[10px] font-mono tracking-[0.2em] text-wine shadow-sm flex items-center gap-2">
+                        <span>🎁</span>
+                        <span id="giftBadgeLabel">OPEN GIFT · 点击拆礼</span>
+                    </span>
+                </div>
+
+                <!-- 点击礼盒后展开的毛玻璃圣诞惊喜贺卡 -->
+                <div id="giftSurpriseCard" class="gift-surprise-card w-full max-w-lg mx-auto">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-7 border border-wine/25 bg-white/85 shadow-xl relative overflow-hidden">
+                        <div class="flex items-center justify-center gap-2 text-[10px] font-mono tracking-[0.24em] text-pine mb-2">
+                            <span>❄ MERRY CHRISTMAS &amp; HAPPY NEW YEAR ❄</span>
+                        </div>
+                        <h4 id="giftCardTitle" class="font-editorial italic text-2xl sm:text-3xl text-wine">
+                            Season’s Greetings from Aria Yang
+                        </h4>
+                        <p id="giftCardDesc" class="mt-2.5 text-xs sm:text-[13px] font-light text-ink/85 leading-relaxed">
+                            感谢阅览我的个人作品集！期待在 AIGC 内容生态、海外短剧与全球化视频增长领域与您携手创造下一个爆款故事。
+                        </p>
+                        <div class="mt-4 pt-3.5 border-t border-pine/12 flex flex-wrap items-center justify-center gap-2.5">
+                            <button type="button" onclick="copyTextWithToast('ariayang33@gmail.com')" data-cursor-hover
+                                    class="px-4 py-1.5 rounded-full bg-pine text-white text-[10.5px] font-mono tracking-[0.16em] hover:bg-wine transition">
+                                EMAIL · copy
+                            </button>
+                            <button type="button" onclick="copyTextWithToast('8888')" data-cursor-hover
+                                    class="px-4 py-1.5 rounded-full glass-card border-wine/30 text-wine text-[10.5px] font-mono tracking-[0.16em] hover:bg-wine hover:text-white transition">
+                                CODE 8888 · copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="mt-16 pt-8 border-t border-pine/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono tracking-[0.18em] text-muted">
+                <span>❄ © 2026 ARIA YANG · HOLIDAY GALLERY EDITION</span>
+                <span id="footerRightText">BEIJING / SHANGHAI · AVAILABLE FOR OPPORTUNITIES</span>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- 作品详情毛玻璃弹窗 Modal -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/35 backdrop-blur-md" onclick="if(event.target===this) closeProjectModal()">
+        <div class="glass-panel bg-white/92 rounded-[1.75rem] max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-white relative">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-ink/10">
+                <span id="modalArchiveTag" class="text-[10px] font-mono tracking-[0.24em] text-wine uppercase">ARCHIVE NO. 01</span>
+                <button type="button" onclick="closeProjectModal()" data-cursor-hover
+                        class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-ink hover:bg-wine hover:text-white transition" aria-label="Close">
+                    ✕
+                </button>
+            </div>
+            <div id="modalBodyContent"></div>
+        </div>
+    </div>
+
+    <!-- 全局毛玻璃轻提示 Toast -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="glass-panel bg-white/92 rounded-full px-5 py-2.5 shadow-lg border border-wine/25 flex items-center gap-2.5 text-xs font-light text-ink">
+            <span class="w-2 h-2 rounded-full bg-wine"></span>
+            <span id="toastMessage">Copied</span>
+        </div>
+    </div>
+
+    <!-- 全站双语数据与交互逻辑脚本 -->
+    <script>
+        let currentLang = 'zh';
+        let currentProjectFilter = 'all';
+        let activeModalProjectId = null;
+        let isGiftUnwrapped = false;
+
+        // 页面底部动态圣诞礼盒点击拆箱 + 雪花烟花交互
+        function toggleChristmasGift() {
+            const stage = document.getElementById('giftCutoutStage');
+            const card = document.getElementById('giftSurpriseCard');
+            const badgeLabel = document.getElementById('giftBadgeLabel');
+            if (!stage || !card) return;
+
+            isGiftUnwrapped = !isGiftUnwrapped;
+            stage.classList.toggle('is-unwrapped', isGiftUnwrapped);
+            card.classList.toggle('is-open', isGiftUnwrapped);
+
+            const rect = stage.getBoundingClientRect();
+            spawnSnowFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22, 42, 130);
+
+            if (isGiftUnwrapped) {
+                if (badgeLabel) {
+                    badgeLabel.textContent = currentLang === 'zh' ? 'UNWRAPPED · 已拆开礼盒' : 'UNWRAPPED · CLOSE';
+                }
+                showToast(currentLang === 'zh'
+                    ? '🎁 圣诞惊喜已拆开！祝您节日快乐'
+                    : '🎁 Holiday gift unwrapped! Season’s greetings');
+            } else if (badgeLabel) {
+                badgeLabel.textContent = currentLang === 'zh' ? 'OPEN GIFT · 点击拆礼' : 'OPEN GIFT · UNWRAP';
+            }
+        }
+
+        // 礼盒元素鼠标跟随 3D 立体微倾交互
+        function initGift3DTilt() {
+            const stage = document.getElementById('giftCutoutStage');
+            const inner = document.getElementById('giftTiltInner');
+            if (!stage || !inner) return;
+
+            stage.addEventListener('mousemove', (e) => {
+                const rect = stage.getBoundingClientRect();
+                const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                const rotateY = (nx * 14).toFixed(2);
+                const rotateX = (-ny * 12).toFixed(2);
+                inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
+            });
+
+            stage.addEventListener('mouseleave', () => {
+                inner.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        }
+
+        // 生成极简冬日飘雪粒子
+        function initHolidaySnowfall() {
+            const layer = document.getElementById('snowLayer');
+            if (!layer) return;
+            const flakes = ['❄', '✦', '•', '❄', '•'];
+            const count = 22;
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                const left = (i * 4.7 + (i % 3) * 2.1) % 98;
+                const duration = 12 + (i % 7) * 2.3;
+                const delay = -(i * 1.4);
+                const size = 9 + (i % 4) * 2.5;
+                const isRed = i % 4 === 0 ? 'is-red' : '';
+                const symbol = flakes[i % flakes.length];
+                html += `<span class="snowflake ${isRed}" style="left:${left}%;font-size:${size}px;animation-duration:${duration}s;animation-delay:${delay}s;">${symbol}</span>`;
+            }
+            layer.innerHTML = html;
+        }
+
+        // AI Drama 第一行（01/10 - 05/10）
+        const AI_DRAMA_ITEMS = [
+            {
+                num: '01 / 10',
+                title: 'Only Muggle The Wizarding Heirs All Seek Me',
+                tagZh: '北美奇幻爆款 · 网盘样片',
+                tagEn: 'Fantasy Hit · Drive Reel',
+                badge: 'WATCH ↗ · qifj',
+                img: 'https://picui.ogmua.cn/s1/2026/12/10/6b1aa81c1ffdc.webp',
+                url: 'https://pan.baidu.com/s/147W4TDqCyMlL1gcQ0DFsTQ?pwd=qifj',
+                code: 'qifj'
+            },
+            {
+                num: '02 / 10',
+                title: 'Secretly Obsessed: The Goalie Wants Me',
+                tagZh: '北美运动甜宠 · 网盘样片',
+                tagEn: 'Sports Romance · Drive Reel',
+                badge: 'WATCH ↗ · hwj6',
+                img: 'https://picui.ogmua.cn/s1/2026/12/10/6b1aa80ae9e29.webp',
+                url: 'https://pan.baidu.com/s/1Aja1rBrEkgcz5dfBsvuZdg?pwd=hwj6',
+                code: 'hwj6'
+            },
+            {
+                num: '03 / 10',
+                title: "The Tycoon's Asylum Bride",
+                tagZh: '强冲突豪门悬疑 · 网盘样片',
+                tagEn: 'Suspense Drama · Drive Reel',
+                badge: 'WATCH ↗ · d3bi',
+                img: 'https://picui.ogmua.cn/s1/2026/12/10/6b1aa816e38e3.webp',
+                url: 'https://pan.baidu.com/s/1sAatSa_fp7NQGrIrDJLxLg?pwd=d3bi',
+                code: 'd3bi'
+            },
+            {
+                num: '04 / 10',
+                title: 'Secret Nanny I Claimed The Mafia Boss!',
+                tagZh: '黑手党热门题材 · 网盘样片',
+                tagEn: 'Mafia Trope · Drive Reel',
+                badge: 'WATCH ↗ · yurt',
+                img: 'https://picui.ogmua.cn/s1/2026/12/10/6b1abfb43851f.webp',
+                url: 'https://pan.baidu.com/s/19Beef1zdco7qJCDL-ObLgg?pwd=yurt',
+                code: 'yurt'
+            },
+            {
+                num: '05 / 10',
+                title: 'TikTok Short Drama · EP 01',
+                tagZh: 'TikTok 官方短剧线上剧集',
+                tagEn: 'TikTok Live Episode',
+                badge: 'TIKTOK ↗',
+                img: 'https://picui.ogmua.cn/s1/2026/12/10/6b1aa817227a3.webp',
+                url: 'https://www.tiktok.com/shortdrama/episode/7710286009939498005/1',
+                code: ''
+            }
+        ];
+
+        // AI Drama 第二行（06/10 - 10/10）
+        const AI_DRAMA_ROW2_ITEMS = [
+            {
+                num: '06 / 10',
+                title: 'AI Drama · Episode Reel 06',
+                tagZh: '精选剧集样片 · 网盘直达',
+                tagEn: 'Curated Series · Drive Reel',
+                badge: 'WATCH ↗ · o1ob',
+                img: 'https://picui.ogmua.cn/s1/2026/12/11/6b1bd606b0166.webp',
+                url: 'https://pan.baidu.com/s/1dJVvFPa5qPqoQiq2NKywVw?pwd=o1ob',
+                code: 'o1ob'
+            },
+            {
+                num: '07 / 10',
+                title: 'Only Human All Alpha Beasts Beg Me',
+                tagZh: '狼人奇幻热门 · 网盘样片',
+                tagEn: 'Alpha Fantasy · Drive Reel',
+                badge: 'WATCH ↗ · uxut',
+                img: 'https://picui.ogmua.cn/s1/2026/12/11/6b1bd7c7e4c39.webp',
+                url: 'https://pan.baidu.com/s/19pxRbfx-ReZZqWB_u32OrQ?pwd=uxut',
+                code: 'uxut'
+            },
+            {
+                num: '08 / 10',
+                title: 'AI Drama · Episode Reel 08',
+                tagZh: '精品改编剧集 · 网盘样片',
+                tagEn: 'Curated Series · Drive Reel',
+                badge: 'WATCH ↗ · ioux',
+                img: 'https://picui.ogmua.cn/s1/2026/12/11/6b1bd7c7d6650.webp',
+                url: 'https://pan.baidu.com/s/1X2pHSM2pVN7Htfyvut7ouQ?pwd=ioux',
+                code: 'ioux'
+            },
+            {
+                num: '09 / 10',
+                title: 'AI Drama · Episode Reel 09',
+                tagZh: '精选剧集样片 · 网盘直达',
+                tagEn: 'Curated Series · Drive Reel',
+                badge: 'WATCH ↗ · 9jj6',
+                img: 'https://picui.ogmua.cn/s1/2026/12/11/6b1bd65c1f559.webp',
+                url: 'https://pan.baidu.com/s/1wuV4DkWqxXnMLbxiVSjXyg?pwd=9jj6',
+                code: '9jj6'
+            },
+            {
+                num: '10 / 10',
+                title: 'Bought Bride, Real Queen',
+                tagZh: '逆袭女王爆款 · 网盘样片',
+                tagEn: 'Royal Revenge · Drive Reel',
+                badge: 'WATCH ↗ · NQHY',
+                img: 'https://picui.ogmua.cn/s1/2026/12/11/6b1bd7c7e4275.webp',
+                url: 'https://pan.baidu.com/s/1XmjXoWXpeYipGgjh7GCmMw?pwd=NQHY',
+                code: 'NQHY'
+            }
+        ];
+
+        // 中英双语全量内容数据（融合完整简历与最新字节跳动业务细节）
+        const SITE_DATA = {
+            zh: {
+                heroEyebrow: 'AIGC CONTENT STRATEGY & OVERSEAS SHORT DRAMA',
+                heroRoleLine: 'AIGC 内容产品运营 / AI 短剧与视频制片统筹 / 海外内容增长策略',
+                heroHoverHint: 'HOVER TITLE TO EXPAND DIRECTORY · 滑过展开目录',
+                heroIndexLabel: 'INDEX DIRECTORY · 悬停下拉目录 ↓',
+                menuSubs: {
+                    about: '个人定位 · 战绩与工具栈',
+                    exp: '字节跳动 · 百度 & AI Drama',
+                    proj: 'AI 制片系统与获奖影视代表作',
+                    contact: '作品集二维码与一键复制联络'
+                },
+                aboutHeading: 'About Me',
+                specimenTitle: '导演审美 × AI 工业化',
+                specimenSub: 'DIRECTING + AIGC PIPELINE',
+                aboutNarrative: '本硕 8 年影视编导科班出身（北师大硕士 & 浙传本科），兼具独立实拍导演视觉审美与全球化内容商业增长思维。深耕 TikTok 海外短剧与 AIGC 规模化视频管线，曾主导 1,000+ 部 AI 短剧生态供给与周均 5 部北美精品英文剧本国际化改编，搭建 AI“剧本公司”Agent 工作室平台并带领 7 人团队实现从选题立项、多模态生成到数据投放的完整闭环。',
+                kpis: [
+                    { num: '8亿+ VV', sub: 'TikTok 累计播放 · 100w+ 涨粉' },
+                    { num: '$363,857', sub: '累计 GMV · 商业投放 ROI 1.10' },
+                    { num: '1,000+ → 80', sub: '生态批量供给迭代至精品月产' },
+                    { num: '5部 / 周', sub: '北美精品英文剧本国际化改编' }
+                ],
+                quickFacts: [
+                    { label: '核心赛道', value: 'AIGC 内容产品运营 / 海外短剧制片统筹 / Global 内容增长' },
+                    { label: '科班底色', value: '北京师范大学（硕士）· 浙江传媒学院（本科）· 8 年影视编导与实拍' },
+                    { label: '平台与带教', value: '搭建 AI“剧本公司”60集生产平台 · 带领 7 名实习生团队 SOP 作业' },
+                    { label: '语言与基地', value: '英语 CET-6（英文剧本跨文化改编） · 意向城市：北京 / 上海' }
+                ],
+                skillsLabel: 'CORE TOOLSTACK & CREDENTIALS · 工具与资质',
+                skillStacks: [
+                    {
+                        cat: 'AI 视觉与视频流',
+                        items: ['Veo3', 'Gemini', 'GPT', 'Claude', 'Seedance', 'Midjourney', 'ComfyUI']
+                    },
+                    {
+                        cat: 'AI 剧本与 Agent 管线',
+                        items: ['AI“剧本公司”平台', 'Poe', 'Prompt SOP', '60集批量质检', '表演节拍脚本']
+                    },
+                    {
+                        cat: '传统影视后期',
+                        items: ['Premiere (Pr)', 'After Effects (Ae)', 'DaVinci Resolve', 'Photoshop']
+                    },
+                    {
+                        cat: '语言与荣誉资质',
+                        items: ['英语 CET-6', '普通话等级证书', '计算机二级', '北师大一等奖学金']
+                    }
+                ],
+                expHeading: 'Experience',
+                expSubheading: '字节跳动 TikTok 海外短剧 · 百度 ToB AIGC 视频管线 · 全媒体采编',
+                experiences: [
+                    {
+                        company: '字节跳动（北京）',
+                        role: 'TikTok - PGC - Short Drama · AI 导演 & 海外短剧内容运营',
+                        period: '2025.07 - 至今',
+                        columns: [
+                            {
+                                title: '商业化业绩与流量数据表现',
+                                desc: '统筹个人产线月均供给约 80 部短剧上线 TikTok，产能完成度 100%；早期系列作品 3 个月内累计播放突破 8 亿、涨粉超 100w；精品化阶段最高单月产出爆款 5 部，爆款率 10.42%，累计创造总 GMV $363,857，综合商业投放 ROI 达 1.10。'
+                            },
+                            {
+                                title: '北美剧本国际化改编与选题策略',
+                                desc: '面向 Global 市场重点攻坚北美用户：26 年初完成 1,000+ 部批量化 AI 短剧维系平台生态（项目投入触达 3000w+），7 月起转向精品化制作，主导英文剧本国际化改编与北美文化适配，周均产出约 5 部；持续跟踪 DramaBox、ReelShort 及高表现买量素材，拆解黑手党、异能、多元世界观等爆款模版并主导选题与人设策划。'
+                            },
+                            {
+                                title: 'AI“剧本公司”平台搭建与 7 人团队管理',
+                                desc: '利用 AI 搭建“剧本公司”工作室平台，落地 60 集标准剧集批量化高效产出，设计标准化 Prompt SOP 规范内容生成与质量审核；撰写人物视觉设定、角色小传与表演节拍精准对接下游链路；直接带领 7 名实习生团队协同作业，沉淀“前期 AI 策划—中期工具协同—后期数据反哺”闭环方法论。'
+                            }
+                        ]
+                    }
+                ],
+                secondaryExperiences: [
+                    {
+                        company: '百度（北京）',
+                        role: '产品运营 · AIGC 视频管线 & 爱采购 ToB 业务',
+                        period: '2025.02 - 2025.06',
+                        bullets: [
+                            '牵头法律垂类视频“AI+人工”生产模式，独立全流程制作 10+ 部剧情短视频 Demo；打通即梦等 AI 视频流训练专属 Prompt 并结合完播/转发数据调优，单条制作周期从 3 天缩短至 1 天，月产出量提升 200%。',
+                            '从 0 到 1 搭建“爱采购”平台 B2B 企业 AI 视频批量化制作方法论；单线负责 ToB 生态运营、线下培训赋能及【iCafe卡片】用户反馈闭环，核心指标达成率保持 98% 以上。'
+                        ]
+                    },
+                    {
+                        company: 'IDP 诺思国际教育（上海） & 浙报集团浙江在线',
+                        role: '海外业务新媒体运营 / 多端视频采编',
+                        period: '2021.11 - 2022.08',
+                        bullets: [
+                            'IDP 诺思：独立负责公众号全流程文案撰写、视觉排版与推广 50 余篇，打造 10 篇 10w+ 爆款；拆解 100+ 高权重竞品账号落地 SEO 关键词布局与社群转化 SOP。',
+                            '浙江日报报业集团 - 浙江在线：统筹纸媒、网站、客户端多端新闻稿件与视频策划采编审核，践行“一次采集、多元复用”策略，累计产出新闻视频 1,000+ 条。'
+                        ]
+                    }
+                ],
+                dramaEyebrow: 'CURATED REEL ✦ 10 VERTICAL FRAMES · HOVER TO ENLARGE',
+                dramaHelperText: '鼠标悬停放大预览剧集海报 · 点击直达网盘/TikTok 样片（自动复制提取码）',
+                projHeading: 'Project',
+                filters: [
+                    { key: 'all', label: '全部档案 (04)' },
+                    { key: 'aigc', label: 'AIGC 管线与短剧' },
+                    { key: 'film', label: '原创影视编导与美术' }
+                ],
+                projects: [
+                    {
+                        id: 'p1',
+                        num: '01',
+                        category: 'aigc',
+                        catLabel: 'AIGC SYSTEM & SHORT DRAMA',
+                        title: 'AI“剧本公司”Agent 平台与北美短剧增长矩阵',
+                        role: 'AI 导演 / 产品流程搭建',
+                        year: '2025 - 2026',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1ab9a4cc2bd.webp',
+                        summary: '从 0 到 1 搭建标准化 AI 短剧剧本与分镜生成工作室平台，跑通 60 集长线剧集批量化生产与质检 SOP，实现周均 5 部北美精品英文改编与高复用爆款模版沉淀。',
+                        highlights: [
+                            '搭建标准化 Prompt SOP 与角色小传/视觉设定/表演节拍模版，打通从选题立项到下游多模态生成的自动化流转。',
+                            '面向北美 Global 市场拆解 DramaBox、ReelShort 爆款题材结构（黑手党、异能、多元世界观等），提升跨文化适配效率。'
+                        ],
+                        tags: ['AI 剧本公司', 'Prompt SOP', '60集长剧管线', '北美短剧本地化']
+                    },
+                    {
+                        id: 'p2',
+                        num: '02',
+                        category: 'film',
+                        catLabel: 'AWARD-WINNING SHORT FILM',
+                        title: '原创获奖剧情短片《红鞋子》',
+                        role: '编剧',
+                        year: '2021 - 2022',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1abbdf71221.webp',
+                        summary: '独立执笔原创剧情短片剧本，以强情绪张力与细腻视听结构斩获第十届国际大学生微电影盛典最佳导演奖，新片场累计播放量突破 15w+ 并登上最受欢迎作品榜。',
+                        highlights: [
+                            '荣获第十届国际大学生微电影盛典「最佳导演奖」，验证强叙事钩子与人物情绪调度能力。',
+                            '新片场平台累计播放 15w+、收藏 2.3k+，入选平台最受欢迎作品榜单。'
+                        ],
+                        tags: ['最佳导演奖', '原创编剧', '新片场 15w+ 播放', '强情绪叙事']
+                    },
+                    {
+                        id: 'p3',
+                        num: '03',
+                        category: 'film',
+                        catLabel: 'DOCUMENTARY & CINEMATOGRAPHY',
+                        title: '纪实影像《新疆阿克苏》',
+                        role: '导演 / 摄像',
+                        year: '2024',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1abba40842f.webp',
+                        summary: '担任导演与主摄像，深入新疆阿克苏一线完成实地调研、分镜设计、光影构图与现场调度，作品荣获第四届《读懂中国·新青年看中国》优秀作品奖。',
+                        highlights: [
+                            '独立把控导演叙事视角与实地摄影机位光影，完整交付高水准纪实短片成片。',
+                            '荣获第四届《读懂中国》全国优秀作品奖，兼具人文纪实深度与视觉传播力。'
+                        ],
+                        tags: ['独立导演', '现场摄像', '读懂中国优秀奖', '全流程制作']
+                    },
+                    {
+                        id: 'p4',
+                        num: '04',
+                        category: 'film',
+                        catLabel: 'ART DIRECTION & FESTIVAL LEAD',
+                        title: '《人声鼎沸》《荷韵百叶龙》《观止》与大型影视节展统筹',
+                        role: '美术指导 / 纪录片导演 / 宣传部部长',
+                        year: '2022 - 2024',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1abad5a4474.webp',
+                        summary: '涵盖国际获奖剧情片视觉美术设计、非遗纪录片执导剪辑，以及第31届大学生电影节宣传部部长与云南文旅美学圆桌论坛（AIGC方向）主统筹经历。',
+                        highlights: [
+                            '《人声鼎沸》担任美术获雅典国际月度艺术电影节二等奖；《观止》任美术指导；《荷韵百叶龙》任导演及后期剪辑特效。',
+                            '任第31届大学生电影节宣传部部长（全媒体矩阵与多平台直播总控）、云南文旅美学圆桌论坛主统筹。'
+                        ],
+                        tags: ['雅典电影节二等奖', '美术指导', '大影节宣传部长', 'AIGC论坛统筹']
+                    }
+                ],
+                contactHeading: 'Contact Me',
+                qrCaption: '微信 / 手机扫码直达完整视频作品集与剧集样片库',
+                contacts: [
+                    { label: 'TELEPHONE · 联系电话', value: '19957148033', copyVal: '19957148033' },
+                    { label: 'EMAIL · 电子邮箱', value: 'ariayang33@gmail.com', copyVal: 'ariayang33@gmail.com' },
+                    { label: 'BASE CITY · 意向城市', value: '北京 / 上海', copyVal: '北京 / 上海' }
+                ],
+                footerRight: 'BEIJING / SHANGHAI · AVAILABLE FOR OPPORTUNITIES',
+                toastCopied: '已复制到剪贴板：',
+                toastRedirect: '已复制提取码 {code}，正在跳转网盘...',
+                toastTikTok: '正在打开 TikTok 短剧剧集页...',
+                toastPoster: '正在打开高清设定海报...'
+            },
+            en: {
+                heroEyebrow: 'AIGC CONTENT STRATEGY & OVERSEAS SHORT DRAMA',
+                heroRoleLine: 'AIGC Content Product Ops / AI Short Drama Producer / Global Growth Strategy',
+                heroHoverHint: 'HOVER TITLE TO EXPAND DIRECTORY',
+                heroIndexLabel: 'INDEX DIRECTORY · HOVER TO EXPAND ↓',
+                menuSubs: {
+                    about: 'Executive Bio · Metrics & Toolstack',
+                    exp: 'ByteDance · Baidu & AI Drama Reel',
+                    proj: 'AI Studio Agent & Award-Winning Films',
+                    contact: 'Portfolio QR Code & One-Click Copy'
+                },
+                aboutHeading: 'About Me',
+                specimenTitle: 'Directing Aesthetics × AI Scale',
+                specimenSub: 'DIRECTING + AIGC PIPELINE',
+                aboutNarrative: 'Trained for 8 years in Film & TV Directing (M.A. at Beijing Normal University & B.A. at Communication University of Zhejiang), combining hands-on cinematic sensibility with global commercial growth execution. At ByteDance TikTok, spearheaded 1,000+ AI short dramas for ecosystem expansion and transitioned to premium North American English adaptations (5 series/week), building an AI "Drama Studio" Agent platform and leading a 7-member team from ideation to ROI-positive delivery.',
+                kpis: [
+                    { num: '800M+ VV', sub: 'TikTok Views · 1M+ Followers Gained' },
+                    { num: '$363,857', sub: 'Total GMV · 1.10 Paid Ad ROI' },
+                    { num: '1,000+ → 80', sub: 'Scaled Volume to Monthly Premium' },
+                    { num: '5 Series/Wk', sub: 'North American English Adaptations' }
+                ],
+                quickFacts: [
+                    { label: 'FOCUS AREAS', value: 'AIGC Content Product Ops / AI Short Drama Production / Global Growth' },
+                    { label: 'EDUCATION', value: 'M.A. Beijing Normal University · B.A. Communication Univ. of Zhejiang' },
+                    { label: 'WORKFLOW & LEAD', value: 'Built AI "Drama Studio" 60-Ep Platform · Led 7-Member Production Team' },
+                    { label: 'LANGUAGE & BASE', value: 'CET-6 (Cross-Cultural Script Adaptation) · Beijing / Shanghai' }
+                ],
+                skillsLabel: 'CORE TOOLSTACK & CREDENTIALS',
+                skillStacks: [
+                    {
+                        cat: 'AI Visual & Video Flow',
+                        items: ['Veo3', 'Gemini', 'GPT', 'Claude', 'Seedance', 'Midjourney', 'ComfyUI']
+                    },
+                    {
+                        cat: 'AI Script & Agent Ops',
+                        items: ['AI Drama Studio', 'Poe', 'Prompt SOP', '60-Ep QA Pipeline', 'Acting Beats']
+                    },
+                    {
+                        cat: 'Post-Production',
+                        items: ['Premiere (Pr)', 'After Effects (Ae)', 'DaVinci Resolve', 'Photoshop']
+                    },
+                    {
+                        cat: 'Languages & Honors',
+                        items: ['English CET-6', 'Mandarin Proficiency', 'National Computer L2', 'BNU 1st Scholarship']
+                    }
+                ],
+                expHeading: 'Experience',
+                expSubheading: 'ByteDance TikTok Short Drama · Baidu ToB AIGC Pipeline · Multi-Media',
+                experiences: [
+                    {
+                        company: 'ByteDance (Beijing)',
+                        role: 'TikTok - PGC - Short Drama · AI Director & Content Ops Lead',
+                        period: '2025.07 - Present',
+                        columns: [
+                            {
+                                title: 'Commercial GMV & Traffic Performance',
+                                desc: 'Delivered ~80 TikTok short dramas monthly on personal pipeline (100% completion), generating 800M+ views and 1M+ cumulative followers within 3 months. Achieved up to 5 viral hits/month (10.42% hit rate), $363,857 total GMV, and 1.10 paid acquisition ROI.'
+                            },
+                            {
+                                title: 'North American Adaptation & Trope Strategy',
+                                desc: 'Targeting Global & North American audiences: delivered 1,000+ AI dramas in early 2026 (30M+ project reach), pivoting in July to premium English adaptations & cultural localization (~5 series/week). Tracked DramaBox, ReelShort & top ad creatives to deconstruct Mafia, Supernatural & Multiverse tropes.'
+                            },
+                            {
+                                title: 'AI "Drama Studio" Platform & 7-Person Team',
+                                desc: 'Built an AI "Drama Studio" Agent platform enabling 60-episode serialized production with standardized Prompt SOPs and QA protocols. Authored visual character sheets and acting beats for downstream pipelines while managing 7 interns to close the ideation-to-data loop.'
+                            }
+                        ]
+                    }
+                ],
+                secondaryExperiences: [
+                    {
+                        company: 'Baidu (Beijing)',
+                        role: 'Product Operations · AIGC Video Pipeline & AiCaigou ToB',
+                        period: '2025.02 - 2025.06',
+                        bullets: [
+                            'Led "AI + Human" video production for legal verticals, independently delivering 10+ narrative short demos; optimized custom Prompts on Jimeng via completion & share data, cutting production cycle from 3 days to 1 day (+200% monthly output).',
+                            'Built 0-to-1 B2B enterprise AI video methodology for Baidu AiCaigou; managed ToB ecosystem training and [iCafe Card] user feedback loops with 98%+ core KPI attainment.'
+                        ]
+                    },
+                    {
+                        company: 'IDP Education (Shanghai) & Zhejiang Online',
+                        role: 'New Media Operations / Multi-Platform Video Editor',
+                        period: '2021.11 - 2022.08',
+                        bullets: [
+                            'IDP Education: Owned WeChat official account copywriting, design & distribution for 50+ articles, producing 10 viral hits (100K+ views) and SEO keyword matrices across 100+ competitor accounts.',
+                            'Zhejiang Daily Press Group - Zhejiang Online: Produced and edited 1,000+ multi-terminal news videos under an omnichannel distribution workflow.'
+                        ]
+                    }
+                ],
+                dramaEyebrow: 'CURATED REEL ✦ 10 VERTICAL FRAMES · HOVER TO ENLARGE',
+                dramaHelperText: 'Hover to enlarge frame · Click to watch reel (auto-copies access code)',
+                projHeading: 'Project',
+                filters: [
+                    { key: 'all', label: 'All Archives (04)' },
+                    { key: 'aigc', label: 'AIGC & Short Drama' },
+                    { key: 'film', label: 'Directing & Art' }
+                ],
+                projects: [
+                    {
+                        id: 'p1',
+                        num: '01',
+                        category: 'aigc',
+                        catLabel: 'AIGC SYSTEM & SHORT DRAMA',
+                        title: 'AI "Drama Studio" Agent Platform & North American Matrix',
+                        role: 'AI Director / Workflow Architect',
+                        year: '2025 - 2026',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1ab9a4cc2bd.webp',
+                        summary: 'Architected a 0-to-1 AI script and storyboard studio platform supporting 60-episode serialized production and QA SOPs, delivering ~5 premium North American English adaptations per week.',
+                        highlights: [
+                            'Designed standardized Prompt SOPs, character bibles, and acting-beat sheets automating pre-production.',
+                            'Deconstructed high-ROI tropes across DramaBox & ReelShort for cross-cultural North American adaptation.'
+                        ],
+                        tags: ['AI Drama Studio', 'Prompt SOP', '60-Ep Pipeline', 'US Localization']
+                    },
+                    {
+                        id: 'p2',
+                        num: '02',
+                        category: 'film',
+                        catLabel: 'AWARD-WINNING SHORT FILM',
+                        title: 'Original Narrative Short Film "Red Shoes"',
+                        role: 'Screenwriter',
+                        year: '2021 - 2022',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1abbdf71221.webp',
+                        summary: 'Wrote the original screenplay for "Red Shoes," winning Best Director at the 10th International College Micro-Film Festival and surpassing 150K+ views on Xinpianchang.',
+                        highlights: [
+                            'Won Best Director at the 10th International College Micro-Film Festival for strong dramatic pacing.',
+                            'Garnered 150K+ views and 2.3K+ saves on Xinpianchang, ranking on the Most Popular list.'
+                        ],
+                        tags: ['Best Director Award', 'Screenwriting', '150K+ Views', 'Emotional Hooks']
+                    },
+                    {
+                        id: 'p3',
+                        num: '03',
+                        category: 'film',
+                        catLabel: 'DOCUMENTARY & CINEMATOGRAPHY',
+                        title: 'Documentary Film "Aksu, Xinjiang"',
+                        role: 'Director / Cinematographer',
+                        year: '2024',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1abba40842f.webp',
+                        summary: 'Served as Director and Lead Cinematographer on location in Aksu, Xinjiang, overseeing storyboarding, lighting, and field production; awarded Excellence Prize at the 4th "Understanding China".',
+                        highlights: [
+                            'Led end-to-end visual storytelling, camera framing, and on-set directing from scratch.',
+                            'Awarded National Excellence Prize at the 4th "Understanding China" showcase.'
+                        ],
+                        tags: ['Director', 'Cinematography', 'National Award', '0-to-1 Production']
+                    },
+                    {
+                        id: 'p4',
+                        num: '04',
+                        category: 'film',
+                        catLabel: 'ART DIRECTION & FESTIVAL LEAD',
+                        title: 'Film Art Direction Anthology & Festival Directing',
+                        role: 'Art Director / Documentary Director / Publicity Head',
+                        year: '2022 - 2024',
+                        cover: 'https://picui.ogmua.cn/s1/2026/12/10/6b1abad5a4474.webp',
+                        summary: 'Spanning international award-winning production design ("Bustling Voices", "Guan Zhi"), intangible heritage documentary directing ("Lotus Dragon"), and leading publicity for the 31st Beijing College Student Film Festival.',
+                        highlights: [
+                            'Art Director for "Bustling Voices" (2nd Prize, Athens International Monthly Art Film Festival) and "Guan Zhi".',
+                            'Head of Publicity for 31st College Student Film Festival & Chief Coordinator for Yunnan Cultural Tourism AIGC Roundtable.'
+                        ],
+                        tags: ['Athens Film Fest 2nd Prize', 'Art Direction', 'Film Festival Lead', 'AIGC Forum']
+                    }
+                ],
+                contactHeading: 'Contact Me',
+                qrCaption: 'Scan QR code to access full video showreel & short drama episodes',
+                contacts: [
+                    { label: 'TELEPHONE', value: '19957148033', copyVal: '19957148033' },
+                    { label: 'EMAIL', value: 'ariayang33@gmail.com', copyVal: 'ariayang33@gmail.com' },
+                    { label: 'BASE CITY', value: 'Beijing / Shanghai', copyVal: 'Beijing / Shanghai' }
+                ],
+                footerRight: 'BEIJING / SHANGHAI · AVAILABLE FOR OPPORTUNITIES',
+                toastCopied: 'Copied to clipboard: ',
+                toastRedirect: 'Copied code {code}, opening drive...',
+                toastTikTok: 'Opening TikTok Short Drama episode...',
+                toastPoster: 'Opening high-res visual poster...'
+            }
+        };
+
+        // 切换中英文语言版本
+        function setLanguage(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+            updateLangPillUI(lang);
+
+            const root = document.getElementById('translatableRoot');
+            if (root) {
+                root.classList.add('is-switching');
+                setTimeout(() => {
+                    renderAllContent();
+                    root.classList.remove('is-switching');
+                }, 150);
+            } else {
+                renderAllContent();
+            }
+        }
+
+        function updateLangPillUI(lang) {
+            const pill = document.getElementById('langActivePill');
+            const btnZh = document.getElementById('btnLangZh');
+            const btnEn = document.getElementById('btnLangEn');
+            if (!pill || !btnZh || !btnEn) return;
+
+            if (lang === 'zh') {
+                pill.style.transform = 'translateX(0px)';
+                btnZh.classList.replace('text-muted', 'text-wine');
+                btnEn.classList.replace('text-wine', 'text-muted');
+            } else {
+                pill.style.transform = 'translateX(52px)';
+                btnEn.classList.replace('text-muted', 'text-wine');
+                btnZh.classList.replace('text-wine', 'text-muted');
+            }
+        }
+
+        // 渲染单个 AI Drama 卡片 HTML
+        function renderDramaCardHTML(item, rowIdx, idx) {
+            return `
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                   onclick="handleDramaClick(event, ${rowIdx}, ${idx})"
+                   data-cursor-hover
+                   class="drama-vertical-card group block">
+                    <img src="${item.img}"
+                         alt="${item.title}"
+                         referrerpolicy="no-referrer"
+                         onerror="this.onerror=null;this.src='https://placehold.co/450x700/1F352B/FAF8F4?text=${encodeURIComponent(item.num)}';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/82 via-black/15 to-black/25 pointer-events-none"></div>
+                    <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-1.5 pointer-events-none">
+                        <span class="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-md text-[9.5px] font-mono tracking-widest text-white/95 border border-white/15">
+                            ${item.num}
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-wine/90 backdrop-blur-md text-[9px] font-mono tracking-wider text-white border border-white/25">
+                            ${item.badge}
+                        </span>
+                    </div>
+                    <div class="absolute bottom-3.5 inset-x-3.5 text-left pointer-events-none">
+                        <div class="text-[10px] font-light text-white/80 mb-0.5">
+                            ${currentLang === 'zh' ? item.tagZh : item.tagEn}
+                        </div>
+                        <div class="text-xs sm:text-[13px] font-normal text-white leading-snug line-clamp-2 group-hover:text-rose-100 transition">
+                            ${item.title}
+                        </div>
+                    </div>
+                </a>
+            `;
+        }
+
+        // 全站内容渲染引擎
+        function renderAllContent() {
+            const d = SITE_DATA[currentLang];
+            if (!d) return;
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            setText('heroEyebrow', d.heroEyebrow);
+            setText('heroRoleLine', d.heroRoleLine);
+            setText('heroHoverHint', d.heroHoverHint);
+            setText('heroIndexLabel', d.heroIndexLabel);
+            setText('menuSubAbout', d.menuSubs.about);
+            setText('menuSubExp', d.menuSubs.exp);
+            setText('menuSubProj', d.menuSubs.proj);
+            setText('menuSubContact', d.menuSubs.contact);
+
+            setText('aboutHeading', d.aboutHeading);
+            setText('specimenTitle', d.specimenTitle);
+            setText('specimenSub', d.specimenSub);
+            setText('aboutNarrative', d.aboutNarrative);
+            setText('skillsLabel', d.skillsLabel);
+
+            const kpiEl = document.getElementById('kpiStripContainer');
+            if (kpiEl) {
+                kpiEl.innerHTML = d.kpis.map((item, idx) => `
+                    <div class="kpi-stat-item rounded-xl p-1.5 -m-1.5 transition-colors hover:bg-white/45" data-countup-card>
+                        <div class="text-2xl sm:text-[26px] font-extralight tracking-tight ${idx % 2 === 0 ? 'text-wine' : 'text-pine'}">${wrapNumbersForCountUp(item.num)}</div>
+                        <div class="text-[11px] font-light text-muted mt-1 leading-snug">${wrapNumbersForCountUp(item.sub)}</div>
+                    </div>
+                `).join('');
+            }
+
+            const factsEl = document.getElementById('quickFactsContainer');
+            if (factsEl) {
+                factsEl.innerHTML = d.quickFacts.map(f => `
+                    <div class="glass-card rounded-2xl p-4 sm:p-5" data-countup-card>
+                        <div class="text-[10px] font-mono tracking-[0.2em] text-wine uppercase">${f.label}</div>
+                        <div class="text-xs sm:text-[13px] font-light text-ink mt-1.5 leading-relaxed">${wrapNumbersForCountUp(f.value)}</div>
+                    </div>
+                `).join('');
+            }
+
+            const skillsEl = document.getElementById('skillStacksContainer');
+            if (skillsEl) {
+                skillsEl.innerHTML = d.skillStacks.map(s => `
+                    <div class="glass-card rounded-2xl p-4" data-countup-card>
+                        <div class="text-[11px] font-normal text-ink pb-2 mb-2.5 border-b border-ink/8">${s.cat}</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${s.items.map(tag => `<span class="text-[10.5px] font-light px-2 py-0.5 rounded-md bg-white/75 border border-ink/8 text-muted">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 3. Experience 板块（字节跳动主卡 + 百度/IDP/浙报扩展卡 + AI Drama 双行十部画廊）
+            setText('expHeading', d.expHeading);
+            setText('expSubheading', d.expSubheading);
+            setText('dramaEyebrow', d.dramaEyebrow);
+            setText('dramaHelperText', d.dramaHelperText);
+
+            const expEl = document.getElementById('experienceContainer');
+            if (expEl) {
+                const primaryHTML = d.experiences.map(exp => `
+                    <article class="glass-panel rounded-[1.75rem] p-6 sm:p-8 lg:p-10" data-countup-card>
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-6 mb-7 border-b border-ink/10">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-light tracking-wide text-ink">${exp.company}</h3>
+                                <p class="text-xs sm:text-sm font-light text-wine mt-1">${exp.role}</p>
+                            </div>
+                            <span class="inline-flex items-center self-start md:self-auto px-3.5 py-1 rounded-full glass-card text-[11px] font-mono tracking-widest text-muted">
+                                ${exp.period}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 lg:divide-x lg:divide-ink/10">
+                            ${exp.columns.map((col, idx) => `
+                                <div class="${idx > 0 ? 'lg:pl-8' : ''}">
+                                    <div class="flex items-center gap-2 mb-2.5">
+                                        <span class="text-[10px] font-mono text-wine">0${idx + 1}</span>
+                                        <h4 class="text-sm font-normal text-ink tracking-wide">${col.title}</h4>
+                                    </div>
+                                    <p class="text-xs sm:text-[13px] font-light text-muted leading-[1.85]">${wrapNumbersForCountUp(col.desc)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </article>
+                `).join('');
+
+                const secondaryHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        ${(d.secondaryExperiences || []).map(sec => `
+                            <article class="glass-card rounded-[1.5rem] p-6 sm:p-7" data-countup-card>
+                                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-ink/8">
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-light text-ink">${sec.company}</h4>
+                                        <p class="text-xs font-light text-pine mt-0.5">${sec.role}</p>
+                                    </div>
+                                    <span class="px-3 py-0.5 rounded-full bg-white/80 border border-ink/8 text-[10.5px] font-mono text-muted">
+                                        ${sec.period}
+                                    </span>
+                                </div>
+                                <ul class="space-y-2.5">
+                                    ${sec.bullets.map(b => `
+                                        <li class="text-xs sm:text-[12.5px] font-light text-muted leading-[1.8] flex items-start gap-2">
+                                            <span class="text-wine mt-0.5 shrink-0">▪</span>
+                                            <span>${wrapNumbersForCountUp(b)}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </article>
+                        `).join('')}
+                    </div>
+                `;
+
+                expEl.innerHTML = primaryHTML + secondaryHTML;
+            }
+
+            const dramaEl1 = document.getElementById('aiDramaGallery');
+            if (dramaEl1) {
+                dramaEl1.innerHTML = AI_DRAMA_ITEMS.map((item, idx) => renderDramaCardHTML(item, 1, idx)).join('');
+            }
+            const dramaEl2 = document.getElementById('aiDramaGalleryRow2');
+            if (dramaEl2) {
+                dramaEl2.innerHTML = AI_DRAMA_ROW2_ITEMS.map((item, idx) => renderDramaCardHTML(item, 2, idx)).join('');
+            }
+
+            // 4. Project 板块
+            setText('projHeading', d.projHeading);
+            renderProjectFilters();
+            renderProjects();
+
+            // 5. Contact Me 板块
+            setText('contactHeading', d.contactHeading);
+            setText('qrCaption', d.qrCaption);
+            setText('footerRightText', d.footerRight);
+            setText('giftPromptSub', currentLang === 'zh'
+                ? '轻触或点击下方圣诞礼盒，拆开节日专属寄语与作品集快捷通道'
+                : 'Click the holiday gift below to unwrap a seasonal note & quick access');
+            setText('giftBadgeLabel', isGiftUnwrapped
+                ? (currentLang === 'zh' ? 'UNWRAPPED · 已拆开礼盒' : 'UNWRAPPED · CLOSE')
+                : (currentLang === 'zh' ? 'OPEN GIFT · 点击拆礼' : 'OPEN GIFT · UNWRAP'));
+            setText('giftCardDesc', currentLang === 'zh'
+                ? '感谢阅览我的个人作品集！期待在 AIGC 内容生态、海外短剧与全球化视频增长领域与您携手创造下一个爆款故事。'
+                : 'Thank you for exploring my portfolio! Looking forward to crafting next-gen AIGC stories & global video growth together.');
+
+            const contactEl = document.getElementById('contactCardsContainer');
+            if (contactEl) {
+                contactEl.innerHTML = d.contacts.map(c => `
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4">
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-mono tracking-[0.22em] text-muted uppercase">${c.label}</div>
+                            <div class="text-base sm:text-lg font-light text-ink mt-1 truncate">${c.value}</div>
+                        </div>
+                        <button type="button" onclick="copyTextWithToast('${c.copyVal}')" data-cursor-hover
+                                class="shrink-0 px-4 py-2 rounded-full glass-panel text-[11px] font-mono tracking-[0.18em] text-wine hover:bg-wine hover:text-white transition">
+                            copy
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            if (activeModalProjectId) {
+                populateModalContent(activeModalProjectId);
+            }
+
+            initCountUpAnimations();
+        }
+
+        // 将文本中的独立阿拉伯数字包裹为可滚动递增节点（保留千分位逗号、小数位与前后缀）
+        function wrapNumbersForCountUp(str) {
+            if (!str) return '';
+            return String(str).replace(/(^|[^\w.])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?=$|[^\w.])/g, (match, prefix, intPart, decPart) => {
+                const rawStr = decPart !== undefined ? `${intPart}.${decPart}` : intPart;
+                const targetVal = parseFloat(rawStr.replace(/,/g, ''));
+                if (isNaN(targetVal) || targetVal === 0) return match;
+                const decimals = decPart !== undefined ? decPart.length : 0;
+                const useComma = intPart.includes(',') ? '1' : '0';
+                return `${prefix}<span class="countup-num" data-target="${targetVal}" data-decimals="${decimals}" data-comma="${useComma}">${rawStr}</span>`;
+            });
+        }
+
+        function formatCountUpValue(val, decimals, useComma) {
+            const fixed = val.toFixed(decimals);
+            if (!useComma) return fixed;
+            const parts = fixed.split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return parts.join('.');
+        }
+
+        function triggerContainerCountUp(container, duration = 1250) {
+            if (!container) return;
+            const nums = container.querySelectorAll('.countup-num');
+            if (!nums.length) return;
+
+            nums.forEach((el, idx) => {
+                if (el._countRaf) {
+                    cancelAnimationFrame(el._countRaf);
+                }
+                const target = parseFloat(el.getAttribute('data-target'));
+                const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+                const useComma = el.getAttribute('data-comma') === '1';
+                if (isNaN(target)) return;
+
+                const itemDuration = duration + Math.min(idx * 45, 360);
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / itemDuration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 4);
+                    const current = target * eased;
+                    el.textContent = formatCountUpValue(current, decimals, useComma);
+
+                    if (progress < 1) {
+                        el._countRaf = requestAnimationFrame(tick);
+                    } else {
+                        el.textContent = formatCountUpValue(target, decimals, useComma);
+                        el._countRaf = null;
+                    }
+                }
+                el._countRaf = requestAnimationFrame(tick);
+            });
+        }
+
+        let countUpObserver = null;
+        function initCountUpAnimations() {
+            const containers = document.querySelectorAll('[data-countup-card], .project-editorial-card');
+
+            if (countUpObserver) {
+                countUpObserver.disconnect();
+            }
+
+            try {
+                countUpObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !entry.target.dataset.countupPlayed) {
+                            entry.target.dataset.countupPlayed = 'true';
+                            triggerContainerCountUp(entry.target, 1300);
+                        }
+                    });
+                }, { threshold: 0.18 });
+
+                containers.forEach(card => {
+                    countUpObserver.observe(card);
+                });
+            } catch (e) {
+                containers.forEach(card => triggerContainerCountUp(card, 1100));
+            }
+        }
+
+        // 点击 AI Drama 作品自动复制提取码并打开链接
+        function handleDramaClick(event, rowIdx, idx) {
+            const list = rowIdx === 2 ? AI_DRAMA_ROW2_ITEMS : AI_DRAMA_ITEMS;
+            const item = list[idx];
+            const d = SITE_DATA[currentLang];
+            if (!item) return;
+
+            if (item.code) {
+                copyRawText(item.code);
+                showToast(d.toastRedirect.replace('{code}', item.code));
+            } else if (item.url && item.url.includes('tiktok.com')) {
+                showToast(d.toastTikTok);
+            } else {
+                showToast(d.toastPoster);
+            }
+        }
+
+        function renderProjectFilters() {
+            const d = SITE_DATA[currentLang];
+            const bar = document.getElementById('projectFilterBar');
+            if (!bar) return;
+
+            bar.innerHTML = d.filters.map(f => {
+                const isActive = f.key === currentProjectFilter;
+                return `
+                    <button type="button" onclick="filterProjects('${f.key}')" data-cursor-hover
+                            class="px-3.5 py-1.5 rounded-full text-[11px] tracking-wider transition ${
+                                isActive
+                                    ? 'bg-wine text-white shadow-sm'
+                                    : 'glass-card text-muted hover:text-ink'
+                            }">
+                        ${f.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterProjects(key) {
+            currentProjectFilter = key;
+            renderProjectFilters();
+            renderProjects();
+        }
+
+        function renderProjects() {
+            const d = SITE_DATA[currentLang];
+            const indexBar = document.getElementById('projectQuickIndexBar');
+            const grid = document.getElementById('projectsGrid');
+            if (!d || !grid) return;
+
+            if (indexBar) {
+                indexBar.innerHTML = d.projects.map(p => `
+                    <button type="button" onclick="openProjectModal('${p.id}')" data-cursor-hover
+                            class="text-left p-3 rounded-xl hover:bg-white/75 transition flex items-start gap-3 group">
+                        <span class="font-editorial italic text-2xl text-wine leading-none mt-0.5">${p.num}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-normal text-ink truncate group-hover:text-wine transition">${p.title}</div>
+                            <div class="text-[10.5px] font-light text-muted truncate mt-0.5">${p.role}</div>
+                        </div>
+                    </button>
+                `).join('');
+            }
+
+            const filtered = currentProjectFilter === 'all'
+                ? d.projects
+                : d.projects.filter(p => p.category === currentProjectFilter);
+
+            grid.innerHTML = filtered.map(p => `
+                <article onclick="openProjectModal('${p.id}')" data-cursor-hover class="project-editorial-card cursor-pointer flex flex-col">
+                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-stone-200/60">
+                        <img src="${p.cover}"
+                             alt="${p.title}"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x500/EFECE6/7A1C2E?text=ARCHIVE+${p.num}';"
+                             class="project-cover-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+                        <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md text-[9.5px] font-mono tracking-[0.2em] text-wine">
+                            ARCHIVE ${p.num} · ${p.year}
+                        </div>
+                        <div class="absolute bottom-3.5 right-4 font-editorial italic text-4xl text-white/95 drop-shadow">
+                            ${p.num}
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-[10px] font-mono tracking-[0.2em] text-muted uppercase">${p.catLabel}</div>
+                            <h3 class="text-lg sm:text-xl font-light text-ink mt-1.5 leading-snug">${p.title}</h3>
+                            <p class="text-xs text-wine font-normal mt-1">${p.role}</p>
+                            <p class="text-xs sm:text-[13px] font-light text-muted mt-3 leading-relaxed">${wrapNumbersForCountUp(p.summary)}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-ink/8 flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.tags.slice(0, 3).map(t => `<span class="text-[10px] font-light px-2.5 py-0.5 rounded-full bg-white/80 border border-ink/8 text-muted">${wrapNumbersForCountUp(t)}</span>`).join('')}
+                            </div>
+                            <span class="text-[11px] font-mono text-wine shrink-0">DETAIL ↗</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            initCountUpAnimations();
+        }
+
+        function openProjectModal(projectId) {
+            activeModalProjectId = projectId;
+            populateModalContent(projectId);
+            const modal = document.getElementById('projectModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function populateModalContent(projectId) {
+            const d = SITE_DATA[currentLang];
+            const proj = d.projects.find(item => item.id === projectId);
+            if (!proj) return;
+
+            const tagEl = document.getElementById('modalArchiveTag');
+            const bodyEl = document.getElementById('modalBodyContent');
+            if (tagEl) tagEl.textContent = `ARCHIVE NO. ${proj.num} · ${proj.catLabel}`;
+            if (bodyEl) {
+                bodyEl.innerHTML = `
+                    <div class="aspect-[16/9] w-full rounded-2xl overflow-hidden mb-5 bg-stone-100">
+                        <img src="${proj.cover}" alt="${proj.title}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-normal text-wine">${proj.role}</span>
+                        <span class="text-[11px] font-mono text-muted">${proj.year}</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-light text-ink mb-3">${proj.title}</h3>
+                    <p class="text-xs sm:text-sm font-light text-ink/85 leading-relaxed mb-4">${proj.summary}</p>
+                    <ul class="space-y-2 mb-5">
+                        ${proj.highlights.map(h => `
+                            <li class="text-xs font-light text-muted flex items-start gap-2 leading-relaxed">
+                                <span class="text-wine mt-0.5">✦</span>
+                                <span>${h}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-ink/10">
+                        ${proj.tags.map(t => `<span class="text-[10.5px] font-light px-3 py-1 rounded-full bg-pine/8 text-pine">${t}</span>`).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function closeProjectModal() {
+            activeModalProjectId = null;
+            const modal = document.getElementById('projectModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function copyRawText(text) {
+            if (!text) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(textarea);
+        }
+
+        function copyTextWithToast(text) {
+            copyRawText(text);
+            const d = SITE_DATA[currentLang];
+            showToast((d ? d.toastCopied : 'Copied: ') + text);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const msgEl = document.getElementById('toastMessage');
+            if (!box || !msgEl) return;
+
+            msgEl.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-3');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function initHeroDropdownInteractions() {
+            const zone = document.getElementById('heroTriggerZone');
+            const titleBtn = document.getElementById('heroTitleBtn');
+            if (!zone || !titleBtn) return;
+
+            titleBtn.addEventListener('click', (e) => {
+                if (!window.matchMedia('(hover: hover)').matches) {
+                    e.stopPropagation();
+                    zone.classList.toggle('is-open');
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!zone.contains(e.target)) {
+                    zone.classList.remove('is-open');
+                }
+            });
+        }
+
+        function closeHeroMenuOnNavigate() {
+            const zone = document.getElementById('heroTriggerZone');
+            if (zone) zone.classList.remove('is-open');
+        }
+
+        // 生成单次烟花状往外散开的雪花粒子簇
+        function spawnSnowFireworkBurst(x, y, count = 10, minRadius = 28, maxRadius = 86) {
+            const layer = document.getElementById('snowflake-firework-layer');
+            if (!layer) return;
+
+            const glyphs = ['❄', '❅', '❆', '✦', '✧'];
+            const palette = [
+                { color: '#9E1B24', glow: 'rgba(158, 27, 36, 0.38)' },
+                { color: '#1B4332', glow: 'rgba(27, 67, 50, 0.35)' },
+                { color: '#B58938', glow: 'rgba(181, 137, 56, 0.42)' },
+                { color: '#FFFFFF', glow: 'rgba(158, 27, 36, 0.45)' }
+            ];
+
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.className = 'snow-spark-particle';
+                span.textContent = glyphs[(i + Math.floor(Math.random() * glyphs.length)) % glyphs.length];
+
+                const baseAngle = (Math.PI * 2 * i) / count;
+                const angle = baseAngle + (Math.random() - 0.5) * 0.45;
+                const dist = minRadius + Math.random() * (maxRadius - minRadius);
+                const endX = x + Math.cos(angle) * dist;
+                const endY = y + Math.sin(angle) * dist + (8 + Math.random() * 14);
+
+                const tone = palette[Math.floor(Math.random() * palette.length)];
+                const fontSize = (9 + Math.random() * 9).toFixed(1);
+                const duration = Math.round(680 + Math.random() * 420);
+                const rot = Math.round((Math.random() > 0.5 ? 1 : -1) * (120 + Math.random() * 200));
+                const endScale = (0.75 + Math.random() * 0.55).toFixed(2);
+
+                span.style.fontSize = `${fontSize}px`;
+                span.style.color = tone.color;
+                span.style.textShadow = `0 0 8px ${tone.glow}, 0 0 2px rgba(255,255,255,0.9)`;
+                span.style.setProperty('--sx', `${x - 6}px`);
+                span.style.setProperty('--sy', `${y - 6}px`);
+                span.style.setProperty('--ex', `${endX - 6}px`);
+                span.style.setProperty('--ey', `${endY - 6}px`);
+                span.style.setProperty('--dur', `${duration}ms`);
+                span.style.setProperty('--rot', `${rot}deg`);
+                span.style.setProperty('--end-scale', endScale);
+
+                layer.appendChild(span);
+                setTimeout(() => {
+                    if (span.parentNode) span.parentNode.removeChild(span);
+                }, duration + 60);
+            }
+        }
+
+        function initWineGlassCursor() {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+            const dot = document.getElementById('wine-cursor-dot');
+            const halo = document.getElementById('wine-cursor-halo');
+            const photoCursor = document.getElementById('custom-photo-cursor');
+            if (!dot || !halo) return;
+
+            document.body.classList.add('custom-cursor-ready');
+
+            let mouseX = -100, mouseY = -100;
+            let haloX = -100, haloY = -100;
+            let visible = false;
+            let lastBurstTime = 0;
+            let lastBurstX = -100, lastBurstY = -100;
+            let wasOnPhoto = false;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+
+                if (photoCursor) {
+                    document.body.style.setProperty('--photo-cx', `${mouseX - 22}px`);
+                    document.body.style.setProperty('--photo-cy', `${mouseY - 22}px`);
+                }
+
+                if (!visible) {
+                    visible = true;
+                    dot.style.opacity = '1';
+                    halo.style.opacity = '1';
+                }
+
+                const isOnPhoto = Boolean(e.target.closest('#heroPhotoFrame'));
+                if (isOnPhoto) {
+                    document.body.classList.add('cursor-photo-mode');
+                    document.body.classList.remove('cursor-hovering');
+
+                    const now = performance.now();
+                    const movedDist = Math.hypot(mouseX - lastBurstX, mouseY - lastBurstY);
+                    if (!wasOnPhoto) {
+                        spawnSnowFireworkBurst(mouseX, mouseY, 14, 34, 96);
+                        lastBurstTime = now;
+                        lastBurstX = mouseX;
+                        lastBurstY = mouseY;
+                    } else if (now - lastBurstTime > 95 && movedDist > 12) {
+                        spawnSnowFireworkBurst(mouseX, mouseY, 7, 22, 68);
+                        lastBurstTime = now;
+                        lastBurstX = mouseX;
+                        lastBurstY = mouseY;
+                    }
+                } else {
+                    document.body.classList.remove('cursor-photo-mode');
+                    const hoverTarget = e.target.closest('a, button, [data-cursor-hover], .drama-vertical-card');
+                    if (hoverTarget) {
+                        document.body.classList.add('cursor-hovering');
+                    } else {
+                        document.body.classList.remove('cursor-hovering');
+                    }
+                }
+                wasOnPhoto = isOnPhoto;
+            });
+
+            document.addEventListener('mousedown', (e) => {
+                document.body.classList.add('cursor-pressing');
+                if (e.target.closest('#heroPhotoFrame')) {
+                    spawnSnowFireworkBurst(e.clientX, e.clientY, 18, 38, 115);
+                }
+            });
+            document.addEventListener('mouseup', () => document.body.classList.remove('cursor-pressing'));
+
+            function animateHalo() {
+                const isHover = document.body.classList.contains('cursor-hovering');
+                const offset = isHover ? 27 : 18;
+                haloX += (mouseX - offset - haloX) * 0.18;
+                haloY += (mouseY - offset - haloY) * 0.18;
+                halo.style.transform = `translate3d(${haloX}px, ${haloY}px, 0)`;
+                requestAnimationFrame(animateHalo);
+            }
+            requestAnimationFrame(animateHalo);
+        }
+
+        function initScrollObservers() {
+            const sections = document.querySelectorAll('.reveal-section');
+            try {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                        }
+                    });
+                }, { threshold: 0.08 });
+                sections.forEach(sec => observer.observe(sec));
+            } catch (e) {
+                sections.forEach(sec => sec.classList.add('is-visible'));
+            }
+
+            const railItems = document.querySelectorAll('.editorial-rail-item');
+            const trackedIds = ['hero', 'about', 'experience', 'project', 'contact'];
+            window.addEventListener('scroll', () => {
+                const scrollPos = window.scrollY + window.innerHeight * 0.38;
+                let currentId = 'hero';
+                trackedIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && el.offsetTop <= scrollPos) {
+                        currentId = id;
+                    }
+                });
+                railItems.forEach(item => {
+                    item.classList.toggle('is-active', item.getAttribute('data-rail') === currentId);
+                });
+            }, { passive: true });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initHolidaySnowfall();
+            renderAllContent();
+            initHeroDropdownInteractions();
+            initWineGlassCursor();
+            initGift3DTilt();
+            initScrollObservers();
+        });
+    </script>
+</body>
+</html>
